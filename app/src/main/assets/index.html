@@ -2263,7 +2263,7 @@ function setMode(m){
   if(m==="online"&&gameMode==="online"&&stdOn!==wantStd) leaveRoom();
   if(m!=="explore") stdOn=wantStd;
   if(m==="studynew"){ sd.draft=sd.draft||sdNew(); sdSave(); m="edit"; }
-  if(m==="study"){ st.view="list"; st.cur=null; }
+  if(m==="study"||gameMode==="study"){ st.view="list"; st.cur=null; st.wait=false; }
   const wantDraft=m==="draft", wantVar=m==="variant"||m==="online4", wantIntro=m==="intro"; if(m==="online4") varKind="four";
   if(wantDraft||wantVar||wantIntro) m="online";
   const want4o=wantVar&&varKind==="four";
@@ -2629,7 +2629,7 @@ function studyOpen(id){
 }
 function renderStudyPanel(){
   const el=$("studyPanel"); if(!el) return;
-  if(gameMode!=="study"||st.view!=="play"||!st.cur){ el.hidden=true; return; }
+  if(gameMode!=="study"||st.view!=="play"||!st.cur){ el.hidden=true; el.innerHTML=""; document.body.dataset.sthand=""; return; } // leaving a study must not leave its panel behind
   el.hidden=false; const x=st.steps[st.step]||{}, n=st.steps.length;
   el.innerHTML='<div class="sd-cover">'+stCover(st.cur)+'<p class="ex-name">'+esc(st.cur.title||"연구")+'</p></div><p class="ex-note nolang">'+esc(st.cur.nick||"")+'</p>'+
     '<div class="st-steps">'+st.steps.map((y,k)=>'<button type="button" data-ststep="'+k+'"'+(k===st.step?' aria-current="true"':'')+(stLine(y).length?' class="mv"':'')+'>'+(k+1)+'</button>').join("")+'</div>'+
@@ -4361,7 +4361,7 @@ function applyPatchMode(){
   if(gameMode==="rules"||gameMode==="lib") renderRules();
   if(gameMode==="rank") loadRanks();
   document.body.classList.toggle("edit-on",gameMode==="edit"); document.body.classList.toggle("explore-on",gameMode==="explore"); document.body.classList.toggle("study-on",gameMode==="study"); document.body.classList.toggle("std-on",isStd());
-  renderExplorer(); renderStudy(); sdDockSync();
+  renderExplorer(); renderStudy(); renderStudyPanel(); sdDockSync();
   if(gameMode!=="edit"){ ed.card=null; ed.stage=null; ed.tool=null; ed.msg=""; }
   renderEditor();
 }
