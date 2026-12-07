@@ -2555,7 +2555,7 @@ function renderExplorer(){
   // the current line: this position's name, or the last named one on the way here
   const names=exNames(); let at=-1; for(let k=names.length-1;k>=0;k--) if(names[k]){ at=k; break; }
   const nm=at>=0?names[at]:null, past=names.length-1-at;
-  const name=nm?'<span class="ex-eco">'+esc(opEco(nm))+'</span>'+esc(koName(nm))+'<small class="ex-en">'+esc(opName(nm))+'</small>':(ex.stack.length?'이름 있는 오프닝 라인을 벗어났어요':'시작 국면');
+  const name=nm?'<span class="ex-eco">'+esc(opEco(nm))+'</span>'+esc(opName(nm))+'<small class="ex-en">'+esc(koName(nm))+'</small>':(ex.stack.length?'이름 있는 오프닝 라인을 벗어났어요':'시작 국면');
   let desc=nm?lineDesc(nm):null;
   if(nm&&!desc){ let pj=-1; for(let k=at-1;k>=0;k--) if(names[k]&&names[k]!==nm){ pj=k; break; }
     if(pj>=0){ const mv=ex.stack.slice(pj,at).map((e,k)=>{ const ply=pj+k; return (ply%2===0?(ply/2+1)+".":((ply-1)/2+1)+"...")+e.san; }).join(" ");
@@ -2566,7 +2566,7 @@ function renderExplorer(){
   const evOf=u=>{ const l=E.lines.find(x=>x&&x.pv[0]===u); return l?evTxt(l):""; };
   const rows=bm.slice(0,12).map(b=>{ const m=uciMove(b.uci); if(!m) return ""; const pct=Math.round(b.n*100/tot), ln=lineName(b.uci);
     const ck=fen3()+"|s|"+b.uci; if(!exLN.has(ck)) exLN.set(ck,sanOf(m));
-    return '<tr data-uci="'+b.uci+'"><td class="ex-san">'+esc(exLN.get(ck))+'</td><td class="ex-line">'+(ln?esc(koName(ln)):"")+'</td><td><div class="ex-bar"><i style="width:'+pct+'%"></i><span>'+(pct||(b.n?'<1':0))+'%</span></div></td><td class="ex-ev">'+evOf(b.uci)+'</td></tr>'; }).join("");
+    return '<tr data-uci="'+b.uci+'"><td class="ex-san">'+esc(exLN.get(ck))+'</td><td class="ex-line"'+(ln?' title="'+esc(koName(ln))+'"':'')+'>'+(ln?esc(opName(ln)):"")+'</td><td><div class="ex-bar"><i style="width:'+pct+'%"></i><span>'+(pct||(b.n?'<1':0))+'%</span></div></td><td class="ex-ev">'+evOf(b.uci)+'</td></tr>'; }).join("");
   const best=E.lines[0], wPct=best?(best.mate!=null?(best.mate>0?100:0):Math.round(50+50*(2/(1+Math.exp(-0.004*best.cp))-1))):50;
   evalBarSet(best,wPct);
   const eng=E.err?'<p class="ex-note">'+esc(E.err)+'</p>':S.over?'<p class="ex-note">'+esc(S.over.why)+'</p>':
